@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>For YOU ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-container" id="game">
+    <!-- динамический фон -->
+    <div class="bg-overlay"></div>
+    <div class="background-hearts" id="backgroundHearts"></div>
+
+    <header class="hud">
+      <div class="hud-row">
+        <div class="score">Счёт: <span id="score">0</span></div>
+        <div class="lives" id="lives"></div>
+        <div class="timer">⏱ <span id="time">60</span>s</div>
+      </div>
+      <div class="hud-row">
+        <button class="btn" id="btnSound">🔊 Звук</button>
+        <button class="btn" id="btnShare">📤 Поделиться</button>
+        <label class="btn file">
+          🖼 Фон <input type="file" id="bgUpload" accept="image/*" hidden />
+        </label>
+      </div>
+      <p class="hint">👉 Касайся или веди по экрану, чтобы двигать сердце и собирать подарки. Успей до конца таймера!</p>
+      <div class="message" id="toast"></div>
+    </header>
+
+    <div id="player" aria-label="игрок"></div>
+    <div id="gift" aria-label="подарок">
+      <div class="gift-timer" id="giftTimer"></div>
+    </div>
+
+    <!-- крупные всплывашки -->
+    <div class="ilove" id="ilove"></div>
+
+    <!-- музыка (опционально) -->
+    <audio id="loveSong" loop>
+      <source src="./music/love.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- экран завершения -->
+    <div class="modal hidden" id="gameOver">
+      <div class="card">
+        <h2>Игра окончена 💔</h2>
+        <p>Счёт: <b id="finalScore">0</b></p>
+        <p>Рекорд: <b id="bestScore">0</b></p>
+        <div class="final-msg" id="finalMsg">Будь моей навсегда 💍</div>
+        <div class="actions">
+          <button class="btn" id="btnRestart">🔁 Ещё раз</button>
+          <button class="btn" id="btnShare2">📤 Поделиться</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
